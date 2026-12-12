@@ -104,7 +104,8 @@ function setStation(i) {
 }
 navBtns.forEach((b, k) => b.onclick = () => { sound.play('key'); setStation(k); });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { sound.play('key'); setStation(0); });
-function advance(dir) { if (state !== 'live') return; if (station !== 0) { setStation(0); return; } ui.classList.add('used'); director.step(dir); }
+// scrolling does not skip a clip: forward only once it has played to its end (it moves on by itself then); back is always allowed
+function advance(dir) { if (state !== 'live') return; if (station !== 0) { setStation(0); return; } if (dir > 0 && director.bt < director.dur) return; ui.classList.add('used'); director.step(dir); }
 
 /* ---------- captions: written a word at a time ---------- */
 let capNow = '';
