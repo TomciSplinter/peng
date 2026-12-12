@@ -142,6 +142,14 @@
   var tops = [];
   function measure() {
     tops = Array.prototype.map.call(scroller.querySelectorAll('.chapter'), function (el) { return el.offsetTop; });
+    // if the opening text cannot fit above the scroll cue, drop the cue: the line above it already says to scroll
+    var hero = document.getElementById('morning'), hint = hero && hero.querySelector('.hints');
+    if (hint && elCue) {
+      document.documentElement.classList.remove('tight');
+      var hb = hint.getBoundingClientRect(), cb = elCue.getBoundingClientRect(), sb = scroller.getBoundingClientRect();
+      var atTop = hb.bottom - (hero.getBoundingClientRect().top - sb.top);
+      document.documentElement.classList.toggle('tight', !coarse && cb.height > 0 && atTop > cb.top - 6);
+    }
   }
 
   // ---------------------------------------------------------------- scroll

@@ -55,13 +55,15 @@ html.touch .chapter{padding-bottom:136px}
 .px{text-shadow:-.05em 0 var(--ink),.05em 0 var(--ink),0 -.05em var(--ink),0 .05em var(--ink),-.05em -.05em var(--ink),.05em -.05em var(--ink),-.05em .05em var(--ink),.05em .05em var(--ink),.1em .1em 0 var(--ink),.13em .08em 0 var(--ink),.08em .13em 0 var(--ink)}
 h1,h2{margin:0;font-weight:700}
 h1{line-height:0}
-.logo{display:block;width:92vw;width:clamp(230px,92cqw,720px);max-width:100%;height:auto;overflow:visible}
+.logo{display:block;width:92vw;width:clamp(230px,min(92cqw,(100cqh - 430px) * 2.59),720px);max-width:100%;height:auto;overflow:visible}
 .han{font-family:var(--han)}
 h2{font-size:clamp(2.3rem,10.4vw,5.4rem);font-size:clamp(2.3rem,10.4cqw,5.4rem);line-height:1;letter-spacing:.01em;text-wrap:balance}
 .lead{text-shadow:-1.5px 0 var(--ink),1.5px 0 var(--ink),0 -1.5px var(--ink),0 1.5px var(--ink),-1.5px -1.5px var(--ink),1.5px -1.5px var(--ink),-1.5px 1.5px var(--ink),1.5px 1.5px var(--ink),3px 3px 0 var(--ink);margin:0 0 .9em;font-size:clamp(1rem,4.2vw,1.35rem);font-size:clamp(1rem,4.2cqw,1.35rem);line-height:1.2}
 .sub{align-self:center;max-width:27ch;margin:0;text-align:center;text-wrap:balance;font-size:clamp(1.12rem,4.7vw,1.6rem);font-size:clamp(1.12rem,4.7cqw,1.6rem);line-height:1.22;color:var(--subtitle);
   text-shadow:-1.5px 0 var(--ink),1.5px 0 var(--ink),0 -1.5px var(--ink),0 1.5px var(--ink),-1.5px -1.5px var(--ink),1.5px -1.5px var(--ink),-1.5px 1.5px var(--ink),1.5px 1.5px var(--ink),3px 3px 0 var(--ink)}
+.hints{max-width:40ch}
 .hints span{display:block}
+html.tight #cue{display:none}
 .hints span+span{margin-top:.35em;color:var(--card)}
 .end{display:flex;flex-direction:column;align-items:center;gap:18px}
 
