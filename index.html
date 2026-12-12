@@ -1,239 +1,217 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>peng</title>
-<meta name="description" content="Peng is a small penguin in a straw hat. He is mostly asleep. Four short clips from an old phone.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="peng">
-<meta property="og:description" content="A small penguin in a straw hat. He is mostly asleep.">
-<meta property="og:image" content="og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="peng">
-<meta name="twitter:image" content="og.jpg">
-<meta name="theme-color" content="#25272c">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/pix-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/pix-700.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peng's quiet day</title>
+<meta name="claude:search" content="Peng's quiet day is a scroll-driven 3D world about a fluffy felted penguin chick in a straw hat spending one slow winter day in a big snowy Chinese valley: riding in a bicycle basket past rice paddies, belly-sliding down a snow slope, fishing on the lake, eating noodles at a lantern-lit night market, an outdoor cinema, fireworks and bed. Scrolling moves the camera between places; you can drag to look around, walk, run and hop peng, or press Explore to roam the valley freely. Pixel logo, chapter dots, sound toggle.">
+<meta name="description" content="A slow winter day with Peng: a scroll-driven felted 3D valley where the camera and the daylight move as you scroll, and you can walk him around.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Pixelify+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
-/* VOICE: a picture book for one. Short lower-case sentences about peng, never from him. Dry, kind, a little slow.
-   IDEA: the clips on a cheap keypad phone. The whole screen is its viewfinder: a small, soft, blocky picture
-         stretched edge to edge, a red dot and a counter while it records, an orange date stamp, a bar for each clip,
-         and the phone's own screen for everything you read.
-   COLOUR: lcd #c3ccae (the phone's screen), ink #20281d (its pixels), key #25272c (its plastic),
-           stamp #ff9a2e (the date burnt into every photo), seal #d8412f (his name), paper #f4f6ee (words over the picture).
-   TYPE: Pixelify Sans, two weights, for everything: it is what the phone has.
-   LAYOUT: picture full-bleed. Clip bars along the top edge. Name top-left, the counter top-right, one line of caption low and centred,
-           the date stamp bottom-right, three soft keys along the bottom. What you read opens as the phone's screen:
-           from the keys upward on a phone, at the right on a wide screen. */
-@font-face{font-family:"Pixelify Sans";font-style:normal;font-weight:400;src:url(fonts/pix-400.woff2) format('woff2');font-display:swap}
-@font-face{font-family:"Pixelify Sans";font-style:normal;font-weight:700;src:url(fonts/pix-700.woff2) format('woff2');font-display:swap}
-:root{color-scheme:dark;--lcd:#c3ccae;--lcd2:#b3bd9d;--ink:#20281d;--dim:#5f6b54;--key:#25272c;--key2:#3b3e46;--stamp:#ff9a2e;--seal:#d8412f;--paper:#f4f6ee;
-  --px:"Pixelify Sans","Courier New",ui-monospace,monospace;
-  --bar:58px;--edge:clamp(12px,2.4vw,28px);--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
-  --out:2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000,0 -2px 0 #000,2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000}
-*{box-sizing:border-box;margin:0;min-width:0}
-html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font:400 22px/1.3 var(--px);overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:none}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-[hidden]{display:none!important}
-canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+:root{
+  /* One film frame fills the screen; chapters scroll over it.
+     Pixel logo and titles (top left), narrator's line (bottom centre), red seals for the Chinese marks. */
+  --card:#f5f5f0;      /* logo white */
+  --subtitle:#f6d982;  /* narrator yellow */
+  --ink:#0b0b0b;       /* pixel outline black */
+  --seal:#c8503c;      /* seal red, from the logo */
+  --beam:#cfe0ff;      /* focus rings */
+  --pixel:"Pixelify Sans","Courier New",ui-monospace,monospace;
+  --han:"DotGothic16","PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  color-scheme:dark;
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--card);font-family:var(--pixel);font-weight:500;overflow:hidden;-webkit-text-size-adjust:100%}
 
-/* ---------- over the picture: what a camera writes on its own screen ---------- */
-.ui{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
-.ui.on{opacity:1}
-.bars{position:absolute;left:var(--edge);right:var(--edge);top:calc(var(--safe-t) + 4px);display:flex;gap:6px;pointer-events:auto}
-.bars button{position:relative;flex:1;height:26px;padding:0;border:0;background:none}
-.bars button::before,.bars i{content:"";position:absolute;left:0;right:0;top:10px;height:6px}
-.bars button::before{background:rgba(244,246,238,.34);box-shadow:0 0 0 2px #000}
-.bars i{background:var(--paper);transform:scaleX(0);transform-origin:0 50%}
-.bars .done i{transform:none!important}
-.bars button:not(.done):not([aria-current=true]) i{transform:scaleX(0)!important}
-.side .bars{opacity:.5}
-.mark{position:absolute;left:var(--edge);top:calc(var(--safe-t) + 34px);display:flex;align-items:center;gap:8px}
-.mark h1{font:700 33px/.8 var(--px);color:var(--paper);text-shadow:var(--out)}
-.seal{display:inline-block;width:26px;height:26px;padding:3px;background:var(--seal);box-shadow:0 0 0 2px #000;transform:rotate(-4deg)}
-.seal svg{display:block;width:100%;height:100%;fill:var(--paper)}
-.osd{position:absolute;right:var(--edge);top:calc(var(--safe-t) + 37px);display:flex;align-items:center;gap:12px;font:400 22px/1 var(--px);text-shadow:var(--out)}
-.rec{display:inline-flex;align-items:center;gap:7px}
-.rec i{width:12px;height:12px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 2px #000;animation:rec 1.2s steps(1) infinite}
-@keyframes rec{50%{opacity:.15}}
-.side .rec i{animation:none;border-radius:0;background:var(--paper)}
-.osd a{pointer-events:auto;padding:5px 9px 4px;background:var(--lcd);color:var(--ink);text-decoration:none;text-shadow:none;box-shadow:0 0 0 2px #000}
-.osd a[aria-disabled=true]{display:none}
-.batt{display:inline-flex;gap:2px;padding:2px;border:2px solid var(--paper);box-shadow:var(--out-b,0 0 0 2px #000);position:relative}
-.batt i{width:4px;height:8px;background:var(--paper)}
-.batt i:last-child{background:transparent}
-.batt::after{content:"";position:absolute;right:-6px;top:3px;width:2px;height:6px;background:var(--paper);box-shadow:0 0 0 2px #000}
-.cap{position:absolute;left:50%;bottom:calc(var(--bar) + var(--safe-b) + 84px);width:min(92vw,760px);transform:translateX(-50%);text-align:center;text-wrap:balance;
-  font:700 22px/1.2 var(--px);color:var(--paper);text-shadow:var(--out)}
-.cap span{opacity:0}
-.cap.in span{opacity:1;transition:opacity .01s}
-.stamp{position:absolute;right:var(--edge);bottom:calc(var(--bar) + var(--safe-b) + 12px);font:400 22px/1 var(--px);letter-spacing:.04em;color:var(--stamp);text-shadow:1px 1px 0 #6a2e00,0 0 6px rgba(255,120,20,.45)}
-.hint{position:absolute;left:0;right:0;text-align:center;bottom:calc(var(--bar) + var(--safe-b) + 48px);font:400 22px/1 var(--px);color:var(--paper);text-shadow:var(--out);transition:opacity .4s}
-.used .hint,.side .hint{opacity:0}
-.hint .t{display:none}
-@media (pointer:coarse){.hint .m{display:none}.hint .t{display:inline}}
-.side .cap{opacity:0}
-/* what he says, which is not much */
-.bubble{position:fixed;left:0;top:0;transform:translate(-12px,-100%);max-width:min(240px,62vw);padding:7px 11px 6px;background:var(--paper);color:var(--ink);font:700 22px/1.1 var(--px);box-shadow:0 0 0 2px #000,5px 5px 0 rgba(0,0,0,.6);opacity:0;pointer-events:none}
-.bubble.on{opacity:1}
-.bubble::after{content:"";position:absolute;left:12px;bottom:-8px;width:8px;height:8px;background:var(--paper);box-shadow:2px 0 0 #000,-2px 0 0 #000,0 2px 0 #000}
+#stage{position:relative;height:100%;overflow:hidden;background:#e9c9ad}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(11,11,11,.3),rgba(11,11,11,0) 26%,rgba(11,11,11,0) 60%,rgba(11,11,11,.42))}
 
-/* ---------- the phone's own screen: about, pics ---------- */
-.sheet{position:fixed;z-index:3;right:var(--edge);top:calc(50% - var(--bar) / 2);width:min(430px,92vw);max-height:min(80vh,680px);display:flex;flex-direction:column;
-  background:var(--lcd);background-image:linear-gradient(rgba(32,40,29,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(32,40,29,.055) 1px,transparent 1px);background-size:3px 3px;color:var(--ink);
-  box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--key2),9px 9px 0 3px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(-50% + 16px));transition:opacity .18s,transform .18s steps(4),visibility 0s .18s}
-.sheet.on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%);transition:opacity .18s,transform .18s steps(4)}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 7px 14px;background:var(--ink);color:var(--lcd)}
-.sh h2{font:700 22px/1 var(--px)}
-.sh small{font:400 22px/1 var(--px);margin-left:auto}
-.x{width:38px;height:34px;border:2px solid var(--lcd);background:transparent;color:var(--lcd);font:700 22px/.8 var(--px)}
-.x:hover{background:var(--lcd);color:var(--ink)}
-.scroll{overflow:auto;overscroll-behavior:contain;padding:14px 16px 16px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
-.sheet p{font:400 22px/1.28 var(--px);max-width:30em}
-.sheet p + p{margin-top:.7em}
-.sheet h3{font:700 22px/1.1 var(--px);margin:22px 0 10px;padding-bottom:5px;border-bottom:2px dotted var(--ink)}
-.card{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin-top:14px;font:400 22px/1.2 var(--px)}
-.card dt{color:var(--dim)}
-.card dd .seal{width:20px;height:20px;vertical-align:-4px;margin-left:5px;box-shadow:none}
-.ca{margin-top:4px;padding:9px 10px 8px;border:2px dashed var(--ink);font:400 15px/1.35 ui-monospace,Menlo,Consolas,monospace!important;word-break:break-all;user-select:all}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.k{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px 7px;border:2px solid var(--ink);background:var(--lcd2);color:var(--ink);font:700 22px/1 var(--px);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.k:hover{background:var(--ink);color:var(--lcd)}
-.k:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.k[disabled],.k[aria-disabled=true]{color:var(--dim);border-color:var(--dim);box-shadow:none;cursor:default;pointer-events:none}
-.fine{margin-top:18px;color:var(--dim)}
-/* pics: one photo at a time, swipe or use the keys */
-.rollw{background:var(--ink)}
-.roll{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.roll::-webkit-scrollbar{display:none}
-.roll figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.roll img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
-.pf{display:flex;align-items:center;gap:10px;padding:10px 12px 12px 14px}
-.pf p{flex:1;font:400 22px/1.15 var(--px)}
-.pf .k{min-width:44px;padding:8px 0 7px}
+#scroller{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;container-type:size;-webkit-user-select:none;user-select:none;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;-webkit-tap-highlight-color:transparent}
+#scroller::-webkit-scrollbar{display:none}
+#scroller{touch-action:pan-y;cursor:grab}
+#scroller:active{cursor:grabbing}
+.btns{display:flex;gap:10px}
+html.roam #scroller{overflow:hidden;touch-action:none}
+html.roam #scroller>*{opacity:0;pointer-events:none}
+html.roam #cue,html.roam #rail{display:none}
+#tip{display:none;position:absolute;left:0;right:0;top:58px;margin:0;padding:0 clamp(20px,5.5vw,72px);text-align:center;pointer-events:none}
+html.roam #tip{display:block}
+#tip{max-width:none;box-sizing:border-box;font-size:1rem}
+#jump{display:none;position:absolute;left:18px;bottom:40px;width:60px;height:60px;padding:0;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1rem;text-shadow:none}
+html.touch #jump{display:block}
+html.no-gl #jump,html.no-gl #tip{display:none}
+#scroller:focus-visible{outline:2px solid var(--beam);outline-offset:-4px}
 
-/* ---------- three soft keys ---------- */
-.keys{position:fixed;z-index:4;left:0;right:0;bottom:0;height:calc(var(--bar) + var(--safe-b));padding-bottom:var(--safe-b);display:flex;background:var(--key);border-top:2px solid var(--key2);box-shadow:0 -2px 0 #000;opacity:0;pointer-events:none;transition:opacity .5s}
-.ui.on ~ .keys{opacity:1;pointer-events:auto}
-.keys button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-right:2px solid #141518;background:none;font:700 22px/1 var(--px);color:#cfd5c2;white-space:nowrap}
-.keys button:hover{color:#fff}
-.keys [data-st][aria-pressed=true]{background:var(--lcd);color:var(--ink)}
-.keys #snd{flex:0 0 62px;border-right:0}
-.keys svg{width:22px;height:22px;fill:currentColor}
-#snd[aria-pressed=false] .w{display:none}
-#snd[aria-pressed=true] .m{display:none}
+.chapter{box-sizing:border-box;min-height:100vh;min-height:100cqh;display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+  padding:clamp(64px,11vh,104px) clamp(20px,5.5vw,72px) clamp(40px,8vh,72px);
+  padding:clamp(64px,11cqh,104px) clamp(20px,5.5cqw,72px) clamp(40px,8cqh,72px)}
+html.touch .chapter{padding-bottom:136px}
 
-/* ---------- start ---------- */
-.gate{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:calc(7vh + var(--safe-t)) 24px calc(8vh + var(--safe-b));text-align:center;background:#101214;transition:opacity .25s,background .8s}
-.gtop,.gbot{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,18px)}
-.gbot{min-height:96px;justify-content:flex-end}
-.gate.live{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.1) 38%,rgba(0,0,0,.1) 62%,rgba(0,0,0,.7))}
-.gate.off{opacity:0;pointer-events:none}
-#loop{width:176px;height:132px;image-rendering:pixelated;background:var(--lcd);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--key2),7px 7px 0 4px rgba(0,0,0,.5);transition:opacity .2s}
-.gate.live #loop{opacity:0}
-.title{position:relative;display:inline-block}
-.gate h1{font:700 clamp(96px,30vw,210px)/.78 var(--px);color:var(--paper);text-shadow:5px 5px 0 #000,-2px 0 0 #000,0 -2px 0 #000,2px 0 0 #000,0 2px 0 #000;padding-bottom:.12em}
-.title .seal{position:absolute;right:-30px;top:-4px;width:clamp(34px,9vw,56px);height:clamp(34px,9vw,56px);padding:5px;box-shadow:0 0 0 3px #000,5px 5px 0 #000}
-.gate .def{max-width:22em;font:400 22px/1.2 var(--px);color:var(--paper);text-shadow:var(--out)}
-.gate .st{min-height:22px;font:400 22px/1.2 var(--px);color:var(--paper);text-shadow:var(--out)}
-.pbar{width:min(240px,60vw);height:14px;padding:2px;border:2px solid var(--paper);box-shadow:0 0 0 2px #000}
-.pbar i{display:block;height:100%;background:var(--paper);transform:scaleX(0);transform-origin:0 50%;transition:transform .2s steps(6)}
-.err{max-width:24em;font:400 22px/1.25 var(--px);color:var(--paper);text-shadow:var(--out)}
-.start{min-width:210px;padding:17px 40px 14px;border:3px solid var(--ink);background:var(--lcd);color:var(--ink);font:700 33px/1 var(--px);box-shadow:0 0 0 3px var(--key2),7px 7px 0 3px #000}
-.start:hover{background:var(--paper)}
-.start:active{transform:translate(4px,4px);box-shadow:0 0 0 3px var(--key2),3px 3px 0 3px #000}
-.gate .rowc{display:flex;flex-direction:column;align-items:center;gap:14px}
-.gate .rowc small{font:400 22px/1 var(--px);color:var(--paper);text-shadow:var(--out)}
-.gate .k{background:var(--lcd)}
+/* pixel lettering: a one-step black outline with a drop to the lower right, like the logo */
+.px{text-shadow:-.05em 0 var(--ink),.05em 0 var(--ink),0 -.05em var(--ink),0 .05em var(--ink),-.05em -.05em var(--ink),.05em -.05em var(--ink),-.05em .05em var(--ink),.05em .05em var(--ink),.1em .1em 0 var(--ink),.13em .08em 0 var(--ink),.08em .13em 0 var(--ink)}
+h1,h2{margin:0;font-weight:700}
+h1{line-height:0}
+.logo{display:block;width:92vw;width:clamp(230px,92cqw,720px);max-width:100%;height:auto;overflow:visible}
+.han{font-family:var(--han)}
+h2{font-size:clamp(2.3rem,10.4vw,5.4rem);font-size:clamp(2.3rem,10.4cqw,5.4rem);line-height:1;letter-spacing:.01em;text-wrap:balance}
+.lead{text-shadow:-1.5px 0 var(--ink),1.5px 0 var(--ink),0 -1.5px var(--ink),0 1.5px var(--ink),-1.5px -1.5px var(--ink),1.5px -1.5px var(--ink),-1.5px 1.5px var(--ink),1.5px 1.5px var(--ink),3px 3px 0 var(--ink);margin:0 0 .9em;font-size:clamp(1rem,4.2vw,1.35rem);font-size:clamp(1rem,4.2cqw,1.35rem);line-height:1.2}
+.sub{align-self:center;max-width:27ch;margin:0;text-align:center;text-wrap:balance;font-size:clamp(1.12rem,4.7vw,1.6rem);font-size:clamp(1.12rem,4.7cqw,1.6rem);line-height:1.22;color:var(--subtitle);
+  text-shadow:-1.5px 0 var(--ink),1.5px 0 var(--ink),0 -1.5px var(--ink),0 1.5px var(--ink),-1.5px -1.5px var(--ink),1.5px -1.5px var(--ink),-1.5px 1.5px var(--ink),1.5px 1.5px var(--ink),3px 3px 0 var(--ink)}
+.hints span{display:block}
+.hints span+span{margin-top:.35em;color:var(--card)}
+.end{display:flex;flex-direction:column;align-items:center;gap:18px}
 
-@media (min-aspect-ratio:1/1){
-  .cap{font-size:33px;bottom:calc(var(--bar) + var(--safe-b) + 70px)}
-  .hint{text-align:left;left:var(--edge);bottom:calc(var(--bar) + var(--safe-b) + 12px)}
-  .gate{align-items:flex-start;justify-content:center;gap:26px;padding-left:max(7vw,24px);text-align:left}
-  .gate.live{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.2) 46%,rgba(0,0,0,0) 70%)}
-  .gtop,.gbot{align-items:flex-start}
-  .gbot{min-height:0}
-  .gate h1{font-size:clamp(96px,17vw,230px)}
-  .gate .rowc{align-items:flex-start}
-  #loop{position:absolute;right:16vw;top:calc(50% - 66px)}
+/* red seals */
+.seal{display:inline-block;width:1.16em;height:1.16em;line-height:1.16em;text-align:center;font-family:var(--han);font-weight:400;color:var(--card);background:var(--seal);
+  text-shadow:none;box-shadow:0 0 0 .1em var(--ink),.17em .17em 0 .1em var(--ink);transform:rotate(-4.4deg)}
+h2 .seal{font-size:.46em;margin-left:.5em;vertical-align:top;position:relative;top:-.35em}
+
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--beam);outline-offset:3px}
+#again{min-height:46px;padding:9px 20px;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--ink);font-size:1.12rem;font-weight:700;box-shadow:4px 4px 0 var(--ink)}
+#again:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:12px clamp(20px,5.5vw,72px);pointer-events:none;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.time{display:flex;align-items:center;gap:.7em;text-shadow:-1.5px 0 var(--ink),1.5px 0 var(--ink),0 -1.5px var(--ink),0 1.5px var(--ink),2.5px 2.5px 0 var(--ink)}
+.time .seal{font-size:.95em}
+#sound,#roam{pointer-events:auto;min-height:36px;padding:5px 12px;border:2px solid var(--ink);border-radius:0;background:rgba(11,11,11,.38);box-shadow:3px 3px 0 var(--ink)}
+#sound[aria-pressed="true"],#roam[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+
+/* the scroll cue: it bounces at the first screen until the visitor scrolls */
+#cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 10px;border:0;background:none;
+  font-size:1.9rem;font-weight:700;letter-spacing:.05em;color:var(--subtitle);white-space:nowrap;transition:opacity .35s}
+#cue svg{width:54px;height:auto;overflow:visible;filter:drop-shadow(3px 3px 0 #0b0b0b);animation:nudge .8s steps(3,jump-none) infinite alternate}
+#cue.gone{opacity:0;pointer-events:none}
+#morning{padding-bottom:158px}
+html.touch #cue{left:auto;right:10px;bottom:24px;transform:none;font-size:1.4rem;gap:8px}
+html.touch #cue svg{width:44px}
+#cue b{font-weight:inherit}
+html.touch #cue b{display:none}
+html.touch #morning{padding-bottom:136px}
+@keyframes nudge{from{transform:translateY(-4px)}to{transform:translateY(9px)}}
+
+/* chapter dots down the right edge */
+#rail{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+#rail button{width:24px;height:24px;padding:0;border:0;background:none;display:grid;place-items:center}
+#rail button::before{content:"";width:8px;height:8px;background:var(--card);box-shadow:0 0 0 2px var(--ink);transition:transform .2s,background .2s}
+#rail button[aria-current="true"]::before{background:var(--seal);transform:scale(1.55) rotate(-4.4deg)}
+
+#stick{position:absolute;left:50%;bottom:22px;width:94px;height:94px;margin-left:-47px;border-radius:50%;box-sizing:border-box;
+  border:2px solid rgba(245,245,240,.6);background:rgba(11,11,11,.26);touch-action:none;display:none;align-items:center;justify-content:center}
+html.touch #stick{display:flex}
+#knob{width:36px;height:36px;background:var(--card);border:3px solid var(--ink);box-sizing:border-box;box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+#stick.held{border-color:var(--card)}
+
+.note{position:absolute;left:0;right:0;top:50%;margin:-.7em 0 0;padding:0 24px;text-align:center;font-size:1.15rem;color:var(--ink)}
+@media (orientation:landscape) and (max-height:540px){
+  #jump{left:122px;bottom:24px;width:52px;height:52px}
+  #tip{top:44px;font-size:.85rem}
+  .chapter{padding-top:52px}
+  html.touch .chapter{padding-bottom:26px}
+  #stick{left:22px;bottom:18px;margin-left:0;width:84px;height:84px}
+  .logo{width:min(38vw,330px);width:min(38cqw,330px)}
+  .lead{margin-bottom:.4em}
+  .sub{font-size:1.05rem}
+  h2{font-size:clamp(2rem,13vh,3.2rem);font-size:clamp(2rem,13cqh,3.2rem)}
+  #cue{bottom:4px;font-size:1.25rem;gap:6px}
+  #cue svg{width:32px}
+  #morning{padding-bottom:86px}
+  html.touch #morning{padding-bottom:26px}
+  html.touch #cue{font-size:1.2rem;bottom:10px}
 }
-@media (max-aspect-ratio:1/1){
-  .sheet{left:10px;right:10px;top:auto;bottom:calc(var(--bar) + var(--safe-b) + 12px);width:auto;max-height:64vh;transform:translateY(16px)}
-  .sheet.on{transform:none}
-  #pics{left:0;right:0;margin:0 auto;width:min(calc(100vw - 20px),52vh)}
-}
+html.no-gl #stage{background:var(--ink)}
+html.no-gl .note{color:var(--card)}
+html.no-gl #stick,html.no-gl .scrim,html.no-gl .hud,html.no-gl .hints,html.no-gl #cue,html.no-gl #rail{display:none}
+[hidden]{display:none!important}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="gl" aria-label="A small grey penguin chick in a straw hat, filmed with an old phone: asleep on a bench, sliding onto a frozen lake, eating noodles in the snow, and on top of a mountain."></canvas>
+<div id="stage">
+  <canvas id="world" role="img" aria-label="A big snowy felted valley with a lantern-lit night market, rice paddies, a sledging slope, a lake and misty peaks. Peng, a fluffy penguin chick in a straw hat, spends his day there."></canvas>
+  <div class="scrim"></div>
 
-<div class="ui" id="ui">
-  <div class="bars" id="bars"></div>
-  <div class="mark"><h1>peng</h1><span class="seal" aria-hidden="true"><svg viewBox="0 -880 1000 1000"><path transform="scale(1,-1)" d="M588 727H650V788H711V850H784V778H722V727H907V407H660V356H969V283H660V232H969V-27H907V-89H773V108H846V-15H896V160H588ZM31 108H94V788H290V47H341V788H537V47H588V108H722V-89H650V36H599V-89H526V-27H475V-89H403V-15H464V283H413V36H352V-89H279V-27H228V-89H156V-15H217V283H166V98H105V-89H31ZM464 541V716H413V541ZM217 541V716H166V541ZM835 603V654H660V603ZM835 479V530H660V479ZM217 356V469H166V356ZM464 356V469H413V356Z"/></svg></span></div>
-  <div class="osd"><a id="buy" aria-disabled="true">buy</a><a id="xlink" aria-disabled="true">x</a><span class="rec" aria-hidden="true"><i></i><b id="rec">00:00</b></span><span id="count" aria-hidden="true">1/4</span><span class="batt" aria-hidden="true"><i></i><i></i><i></i></span></div>
-  <p class="cap" id="cap" aria-live="polite"></p>
-  <p class="hint" id="hint"><span class="m">the clips play one after another</span><span class="t">the clips play one after another</span></p>
-  <p class="stamp" id="stamp" aria-hidden="true"></p>
-  <div class="bubble" id="bubble" role="status"></div>
-</div>
+  <main id="scroller" tabindex="0" aria-label="Peng's day, chapter by chapter">
+    <section class="chapter" id="morning">
+      <div>
+        <p class="lead">a whole day of nothing much, with</p>
+        <h1><svg class="logo" viewBox="-1 -7.7 63.2 24.4" role="img" aria-label="peng" shape-rendering="crispEdges"><defs><path id="pg" d="M2 0h7v1h-7zM2 1h7v1h-7zM0 2h11v1h-11zM0 3h3v1h-3zM8 3h3v1h-3zM0 4h3v1h-3zM8 4h3v1h-3zM0 5h3v1h-3zM8 5h3v1h-3zM0 6h3v1h-3zM8 6h3v1h-3zM0 7h3v1h-3zM8 7h3v1h-3zM0 8h11v1h-11zM0 9h9v1h-9zM0 10h9v1h-9zM0 11h3v1h-3zM0 12h3v1h-3zM0 13h3v1h-3zM0 14h3v1h-3zM16 0h7v1h-7zM16 1h7v1h-7zM14 2h11v1h-11zM14 3h3v1h-3zM22 3h3v1h-3zM14 4h7v1h-7zM22 4h3v1h-3zM14 5h7v1h-7zM14 6h7v1h-7zM22 6h3v1h-3zM14 7h3v1h-3zM22 7h3v1h-3zM14 8h11v1h-11zM16 9h7v1h-7zM16 10h7v1h-7zM28 0h9v1h-9zM28 1h9v1h-9zM28 2h11v1h-11zM28 3h3v1h-3zM36 3h3v1h-3zM28 4h3v1h-3zM36 4h3v1h-3zM28 5h3v1h-3zM36 5h3v1h-3zM28 6h3v1h-3zM36 6h3v1h-3zM28 7h3v1h-3zM36 7h3v1h-3zM28 8h3v1h-3zM36 8h3v1h-3zM28 9h3v1h-3zM36 9h3v1h-3zM28 10h3v1h-3zM36 10h3v1h-3zM43.25 0h7v1h-7zM43.25 1h7v1h-7zM41.25 2h11v1h-11zM41.25 3h3v1h-3zM49.25 3h3v1h-3zM41.25 4h3v1h-3zM49.25 4h3v1h-3zM41.25 5h3v1h-3zM49.25 5h3v1h-3zM41.25 6h11v1h-11zM43.25 7h9v1h-9zM43.25 8h9v1h-9zM49.25 9h3v1h-3zM41.25 10h3v1h-3zM49.25 10h3v1h-3zM41.25 11h3v1h-3zM49.25 11h3v1h-3zM41.25 12h11v1h-11zM43.25 13h7v1h-7zM43.25 14h7v1h-7z"/></defs><use href="#pg" x="0.8" y="0.8" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="1"/><use href="#pg" fill="#f5f5f0" stroke="#0b0b0b" stroke-width="1" paint-order="stroke"/><g transform="translate(56.1 -2.7) rotate(-4.4)"><rect x="-3.2" y="-3.2" width="8" height="8" fill="#0b0b0b"/><rect x="-4" y="-4" width="8" height="8" fill="#0b0b0b"/><rect x="-3.45" y="-3.45" width="6.9" height="6.9" fill="#c8503c"/><text x="0" y="0" dy="0.36em" text-anchor="middle" font-size="5.5" fill="#f5f5f0" class="han">鵬</text></g></svg></h1>
+      </div>
+      <p class="sub hints"><span>Scroll down to follow his day.</span><span id="hint-move">Tap the snow to move peng.</span></p>
+    </section>
+    <section class="chapter" id="paddies">
+      <h2 class="px">The paddies<span class="seal" aria-hidden="true">田</span></h2>
+      <p class="sub">he does not pedal. he is cargo, and proud of it</p>
+    </section>
+    <section class="chapter" id="slope">
+      <h2 class="px">The slope<span class="seal" aria-hidden="true">雪</span></h2>
+      <p class="sub">down is easy. he has not thought about up</p>
+    </section>
+    <section class="chapter" id="lake">
+      <h2 class="px">The lake<span class="seal" aria-hidden="true">釣</span></h2>
+      <p class="sub">he has never caught a fish. that was never the plan</p>
+    </section>
+    <section class="chapter" id="market">
+      <h2 class="px">The market<span class="seal" aria-hidden="true">麵</span></h2>
+      <p class="sub">one bowl. it is bigger than he is. he has a plan</p>
+    </section>
+    <section class="chapter" id="pictures">
+      <h2 class="px">The pictures<span class="seal" aria-hidden="true">影</span></h2>
+      <p class="sub">he has seen this one before. he gasps anyway</p>
+    </section>
+    <section class="chapter" id="fireworks">
+      <h2 class="px">The fireworks<span class="seal" aria-hidden="true">春</span></h2>
+      <p class="sub">he counts every one, loses count, and calls it a win</p>
+    </section>
+    <section class="chapter" id="goodnight">
+      <h2 class="px">Goodnight<span class="seal" aria-hidden="true">安</span></h2>
+      <div class="end">
+        <p class="sub">same again tomorrow</p>
+        <button id="again" type="button">Start the day again</button>
+      </div>
+    </section>
+  </main>
 
-<section class="sheet" id="about" aria-labelledby="ab-t" aria-hidden="true" inert>
-  <div class="sh"><h2 id="ab-t">about peng</h2><button class="x" type="button" data-close aria-label="Close">x</button></div>
-  <div class="scroll">
-    <p>Peng is a small penguin. Nobody knows where he came from. He has a straw hat, a phone he cannot use, and nowhere to be.</p>
-    <dl class="card">
-      <dt>name</dt><dd>peng<span class="seal" aria-hidden="true"><svg viewBox="0 -880 1000 1000"><path transform="scale(1,-1)" d="M588 727H650V788H711V850H784V778H722V727H907V407H660V356H969V283H660V232H969V-27H907V-89H773V108H846V-15H896V160H588ZM31 108H94V788H290V47H341V788H537V47H588V108H722V-89H650V36H599V-89H526V-27H475V-89H403V-15H464V283H413V36H352V-89H279V-27H228V-89H156V-15H217V283H166V98H105V-89H31ZM464 541V716H413V541ZM217 541V716H166V541ZM835 603V654H660V603ZM835 479V530H660V479ZM217 356V469H166V356ZM464 356V469H413V356Z"/></svg></span></dd>
-      <dt>kind</dt><dd>penguin, small</dd>
-      <dt>height</dt><dd>23 cm. 27 with the hat.</dd>
-      <dt>likes</dt><dd>noodles, naps, going downhill</dd>
-      <dt>status</dt><dd>asleep, mostly</dd>
-      <dt>woken</dt><dd id="pokes">not yet. you can tap him.</dd>
-    </dl>
-    <h3>the old story</h3>
-    <p>More than two thousand years ago, a book called the Zhuangzi told of a bird named Peng. Its back is thousands of li across. Its wings hang over the sky like clouds. When it flies south it climbs ninety thousand li, and a cicada and a small dove laugh at it, because they cannot think why anyone would go so far.</p>
-    <p>This Peng cannot fly. Nobody has asked him if he is the same bird.</p>
-    <h3>the coin</h3>
-    <p class="ca" id="ca">contract address: coming soon</p>
-    <div class="row"><button class="k" id="copy" type="button" disabled>Copy address</button><a class="k" id="buybtn" aria-disabled="true">Buy</a><a class="k" id="xbtn" aria-disabled="true">Open X</a></div>
-    <p class="fine">Peng is a meme coin. It is worth nothing and promises nothing. Only spend what you can lose completely.</p>
+  <div class="hud">
+    <span class="time"><span id="clock" title="Time in the valley" aria-label="Time in the valley">7:10 am</span><span id="shi" class="seal" aria-hidden="true">辰</span></span>
+    <span class="btns"><button id="roam" type="button" aria-pressed="false">Explore</button><button id="sound" type="button" aria-pressed="false">Sound off</button></span>
   </div>
-</section>
+  <nav id="rail" aria-label="Chapters">
+    <button type="button" data-i="0" aria-label="Morning" aria-current="true"></button>
+    <button type="button" data-i="1" aria-label="The paddies"></button>
+    <button type="button" data-i="2" aria-label="The slope"></button>
+    <button type="button" data-i="3" aria-label="The lake"></button>
+    <button type="button" data-i="4" aria-label="The night market"></button>
+    <button type="button" data-i="5" aria-label="The pictures"></button>
+    <button type="button" data-i="6" aria-label="The fireworks"></button>
+    <button type="button" data-i="7" aria-label="Goodnight"></button>
+  </nav>
+  <button id="cue" class="px" type="button" aria-label="Scroll down to the next chapter"><span>scroll<b> down</b></span>
+    <svg viewBox="-1 -1 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h3v3h3v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h3z" fill="#f5f5f0" stroke="#0b0b0b" stroke-width="1" paint-order="stroke"/></svg>
+  </button>
+  <p id="tip" class="sub"></p>
+  <button id="jump" class="px" type="button" aria-label="Hop">hop</button>
+  <div id="stick" role="img" aria-label="Drag to walk Peng around"><div id="knob"></div></div>
 
-<section class="sheet" id="pics" aria-labelledby="pi-t" aria-hidden="true" inert>
-  <div class="sh"><h2 id="pi-t">pics</h2><small id="picn">1/6</small><button class="x" type="button" data-close aria-label="Close">x</button></div>
-  <div class="rollw"><div class="roll" id="roll" tabindex="0" aria-label="Photos of peng"></div></div>
-  <div class="pf"><p id="piccap"></p><button class="k" id="prev" type="button" aria-label="Previous photo">&lt;</button><button class="k" id="next" type="button" aria-label="Next photo">&gt;</button></div>
-</section>
-
-<nav class="keys" aria-label="Sections">
-  <button type="button" data-st="0" aria-pressed="true">clips</button>
-  <button type="button" data-st="1" aria-pressed="false">about</button>
-  <button type="button" data-st="2" aria-pressed="false">pics</button>
-  <button type="button" id="snd" aria-pressed="true" aria-label="Sound is on"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 8h4v6H2zM6 6h2v10H6zM8 4h2v14H8zM10 2h2v18h-2z"/><path class="w" d="M14 8h2v6h-2zM18 5h2v12h-2z"/><path class="m" d="M14 7h2v2h-2zM16 9h2v2h-2zM18 11h2v2h-2zM18 7h2v2h-2zM14 11h2v2h-2zM16 9h2v2h-2z"/></svg></button>
-</nav>
-
-<div class="gate" id="gate">
-  <div class="gtop"><div class="title"><h1>peng</h1><span class="seal" aria-hidden="true"><svg viewBox="0 -880 1000 1000"><path transform="scale(1,-1)" d="M588 727H650V788H711V850H784V778H722V727H907V407H660V356H969V283H660V232H969V-27H907V-89H773V108H846V-15H896V160H588ZM31 108H94V788H290V47H341V788H537V47H588V108H722V-89H650V36H599V-89H526V-27H475V-89H403V-15H464V283H413V36H352V-89H279V-27H228V-89H156V-15H217V283H166V98H105V-89H31ZM464 541V716H413V541ZM217 541V716H166V541ZM835 603V654H660V603ZM835 479V530H660V479ZM217 356V469H166V356ZM464 356V469H413V356Z"/></svg></span></div><p class="def">a small penguin. he is mostly asleep.</p></div>
-  <canvas id="loop" width="44" height="33" aria-hidden="true"></canvas>
-  <div class="gbot">
-    <p class="st"><span id="gmsg">waking the camera</span> <b id="psub">0%</b></p>
-    <div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
-    <p class="err" id="err" hidden>This browser can't draw the 3D picture. Try a recent Chrome, Safari or Firefox with hardware acceleration on.</p>
-    <div class="rowc" id="grow" hidden><button class="start" id="enter" type="button">Start</button><small>plays sound</small></div>
-    <div class="rowc" id="gretry" hidden><button class="k" id="retry" type="button">Try again</button></div>
-  </div>
-  <p class="sr" id="prog" aria-live="polite">Loading</p>
+  <p id="loading" class="note" role="status">Loading the valley…</p>
+  <p id="nogl" class="note" hidden>This world needs JavaScript and WebGL to run.</p>
 </div>
+<noscript><style>#loading{display:none}#stage{background:#0b0b0b}</style><p class="note" style="color:#f5f5f0">This world needs JavaScript and WebGL to run.</p></noscript>
 
-<script src="js/boot.js"></script>
-<script type="module" src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+if (!window.THREE) { document.getElementById('loading').hidden = true; document.getElementById('nogl').hidden = false; document.documentElement.classList.add('no-gl'); }
+</script>
+<script src="js/core.js"></script>
+<script src="js/pog.js"></script>
+<script src="js/places.js"></script>
+<script src="js/world.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
