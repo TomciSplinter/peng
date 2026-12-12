@@ -64,6 +64,19 @@ h2{font-size:clamp(2.3rem,10.4vw,5.4rem);font-size:clamp(2.3rem,10.4cqw,5.4rem);
 .hints{max-width:40ch}
 .hints span{display:block}
 html.tight #cue{display:none}
+#keys{display:none;position:absolute;left:clamp(20px,5.5vw,72px);bottom:24px;align-items:flex-end;gap:16px;pointer-events:none;transition:opacity .6s}
+html:not(.touch) #keys{display:flex}
+html.moved #keys,html.roam #keys{opacity:0}
+html.no-gl #keys{display:none}
+.kc{display:grid;grid-template-columns:repeat(3,36px);grid-auto-rows:36px;gap:6px}
+.kc b{display:grid;place-items:center;background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.05rem;font-weight:700;text-shadow:none;animation:tapkey 3.6s steps(1) infinite}
+.kc b:nth-of-type(2){animation-delay:.9s}
+.kc b:nth-of-type(3){animation-delay:1.8s}
+.kc b:nth-of-type(4){animation-delay:2.7s}
+@keyframes tapkey{0%{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink);background:var(--subtitle)}14%,100%{transform:none;box-shadow:3px 3px 0 var(--ink);background:var(--card)}}
+#keys span{font-size:1.55rem;line-height:1.15;color:var(--subtitle);padding-bottom:3px}
+#keys small{display:block;margin-top:.25em;font-size:.72em;color:var(--card)}
+@media (prefers-reduced-motion:reduce){.kc b{animation:none}}
 .hints span+span{margin-top:.35em;color:var(--card)}
 .end{display:flex;flex-direction:column;align-items:center;gap:18px}
 
@@ -195,6 +208,7 @@ html.no-gl #stick,html.no-gl .scrim,html.no-gl .hud,html.no-gl .hints,html.no-gl
   <button id="cue" class="px" type="button" aria-label="Scroll down to the next chapter"><span>scroll<b> down</b></span>
     <svg viewBox="-1 -1 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h3v3h3v1h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h3z" fill="#f5f5f0" stroke="#0b0b0b" stroke-width="1" paint-order="stroke"/></svg>
   </button>
+  <div id="keys" aria-hidden="true"><div class="kc"><i></i><b>W</b><i></i><b>A</b><b>S</b><b>D</b></div><span class="px">move peng<small>or use the arrow keys, or click the snow</small></span></div>
   <p id="tip" class="sub"></p>
   <button id="jump" class="px" type="button" aria-label="Hop">hop</button>
   <div id="stick" role="img" aria-label="Drag to walk Peng around"><div id="knob"></div></div>

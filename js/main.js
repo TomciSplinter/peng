@@ -162,11 +162,13 @@
 
   // ----------------------------------------------------------------- input
   var keys = {}, joy = { x: 0, y: 0, on: false };
+  var movedOnce = false;
+  function markMoved() { if (!movedOnce) { movedOnce = true; document.documentElement.classList.add('moved'); } }
   var MOVE_KEYS = { ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1, w: 1, a: 1, s: 1, d: 1 };
   window.addEventListener('keydown', function (ev) {
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
     var k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key;
-    if (MOVE_KEYS[k]) { keys[k] = true; if (ev.key.indexOf('Arrow') === 0) ev.preventDefault(); }
+    if (MOVE_KEYS[k]) { keys[k] = true; markMoved(); if (ev.key.indexOf('Arrow') === 0) ev.preventDefault(); }
     else if (k === 'Shift' || k === 'q' || k === 'e') keys[k] = true;
     else if (k === ' ' && !(ev.target.closest && ev.target.closest('button, a'))) { pog.jump(); ev.preventDefault(); }
     else if (k === '=' || k === '+') zoomBy(0.87);
@@ -294,6 +296,7 @@
         return;
       }
     }
+    markMoved();
     var x = _hit.x, z = _hit.z, guard = 0;
     while (!world.canWalk(x, z) && guard++ < 200) { x *= 0.97; z *= 0.97; }
     pog.walkTo(x, z);
